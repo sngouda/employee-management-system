@@ -30,6 +30,13 @@ pipeline {
                 sh './mvnw package -DskipTests'
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                echo 'Building Docker image...'
+                sh 'docker build -t employee-management-system:${BUILD_NUMBER} .'
+            }
+        }
     }
 
     post {
